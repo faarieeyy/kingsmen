@@ -5,18 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./HeroVideoScroll.module.css";
 
-const DESKTOP_FRAMES = 90;
+const DESKTOP_FRAMES = 180;
+const MOBILE_FRAMES = 120;
 
 export default function HeroVideoScroll() {
   const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
-  const videoRef = useRef(null);
   const overlayRef = useRef(null);
   const contentRef = useRef(null);
   const skipBtnRef = useRef(null);
-  const imagesRef = useRef([]);
+  const framesRef = useRef([]);
   const [isMobile, setIsMobile] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -27,16 +26,13 @@ export default function HeroVideoScroll() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  const drawFrame = useCallback((img) => {
-    const canvas = canvasRef.current;
-    if (!canvas || !img || !img.complete || !img.naturalWidth) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
-    if (!ctx) return;
+  const totalFrames = isMobile ? MOBILE_FRAMES : DESKTOP_FRAMES;
+  const frameFolder = isMobile ? "/hero-frames-mobile-mvp" : "/hero-frames-desktop";
 
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = img.naturalWidth;
-    const ih = img.naturalHeight;
+  const drawSource = useCallback((ctx, cw, ch, src, alpha = 1) => {
+    if (!src) return;
+    const iw = src.width || src.naturalWidth;
+    const ih = src.height || src.naturalHeight;
     if (!iw || !ih) return;
 
     const scale = Math.max(cw / iw, ch / ih);
@@ -45,43 +41,58 @@ export default function HeroVideoScroll() {
     const nx = Math.round((cw - nw) / 2);
     const ny = Math.round((ch - nh) / 2);
 
-    ctx.drawImage(img, nx, ny, nw, nh);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(src, nx, ny, nw, nh);
   }, []);
 
-  const getBestFrame = useCallback((targetIdx) => {
-    const images = imagesRef.current;
-    if (!images.length) return null;
-    if (images[targetIdx]?.complete && images[targetIdx]?.naturalWidth > 0) {
-      return images[targetIdx];
-    }
-    for (let offset = 1; offset < DESKTOP_FRAMES; offset++) {
-      const prev = targetIdx - offset;
-      if (prev >= 0 && images[prev]?.complete && images[prev]?.naturalWidth > 0) {
-        return images[prev];
-      }
-      const next = targetIdx + offset;
-      if (next < DESKTOP_FRAMES && images[next]?.complete && images[next]?.naturalWidth > 0) {
-        return images[next];
-      }
-    }
-    return null;
-  }, []);
+  const drawBlended = useCallback(
+    (srcA, srcB, blend) => {
+      const canvas = canvasRef.current;
+      if (!canvas || !srcA) return;
+      const ctx = canvas.getContext("2d", { alpha: false });
+      if (!ctx) return;
 
-  // Desktop: preload & decode 90 enhanced WebP frames for zero-lag canvas scrubbing
+      const cw = canvas.width;
+      const ch = canvas.height;
+      drawSource(ctx, cw, ch, srcA, 1);
+      if (srcB && srcB !== srcA && blend > 0.02) {
+        drawSource(ctx, cw, ch, srcB, blend);
+      }
+      ctx.globalAlpha = 1;
+    },
+    [drawSource]
+  );
+
+  const getBestFrame = useCallback(
+    (targetIdx) => {
+      const frames = framesRef.current;
+      if (!frames.length) return null;
+      if (frames[targetIdx]) return frames[targetIdx];
+      for (let offset = 1; offset < totalFrames; offset++) {
+        const prev = targetIdx - offset;
+        if (prev >= 0 && frames[prev]) return frames[prev];
+        const next = targetIdx + offset;
+        if (next < totalFrames && frames[next]) return frames[next];
+      }
+      return null;
+    },
+    [totalFrames]
+  );
+
+  // Preload & GPU-decode frames into ImageBitmaps for zero-lag blitting on both Desktop & iOS/Android
   useEffect(() => {
-    if (isMobile) return;
     let active = true;
-    const images = new Array(DESKTOP_FRAMES);
-    imagesRef.current = images;
+    const frames = new Array(totalFrames).fill(null);
+    framesRef.current = frames;
 
     const resizeCanvas = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
       const first = getBestFrame(0);
-      if (first) drawFrame(first);
+      if (first) drawBlended(first, null, 0);
     };
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
@@ -90,47 +101,58 @@ export default function HeroVideoScroll() {
       new Promise((resolve) => {
         if (!active) return resolve();
         const img = new window.Image();
-        img.src = `/hero-frames-desktop/frame_${String(idx).padStart(3, "0")}.webp`;
+        img.decoding = "async";
+        img.src = `${frameFolder}/frame_${String(idx).padStart(3, "0")}.webp`;
         img.onload = async () => {
-          if (typeof img.decode === "function") {
-            try {
-              await img.decode();
-            } catch {
-              // Ignore decode error on aborted frames
+          if (!active) return resolve();
+          try {
+            if (typeof createImageBitmap === "function") {
+              const bitmap = await createImageBitmap(img);
+              if (active) {
+                frames[idx] = bitmap;
+              } else {
+                bitmap.close();
+              }
+            } else {
+              frames[idx] = img;
             }
+          } catch {
+            frames[idx] = img;
           }
-          if (active && idx === 0) drawFrame(img);
+          if (active && idx === 0 && frames[0]) {
+            drawBlended(frames[0], null, 0);
+          }
           resolve();
         };
         img.onerror = () => resolve();
-        images[idx] = img;
       });
 
     (async () => {
-      // Phase 1: frame 0 + every 5th keyframe immediately
       await loadFrame(0);
       const keyframes = [];
-      for (let i = 5; i < DESKTOP_FRAMES; i += 5) keyframes.push(i);
+      for (let i = 6; i < totalFrames; i += 6) keyframes.push(i);
       await Promise.all(keyframes.map(loadFrame));
 
-      // Phase 2: remaining frames in small batches so main thread stays 60fps
       const remaining = [];
-      for (let i = 1; i < DESKTOP_FRAMES; i++) {
-        if (i % 5 !== 0) remaining.push(i);
+      for (let i = 1; i < totalFrames; i++) {
+        if (i % 6 !== 0) remaining.push(i);
       }
-      for (let i = 0; i < remaining.length; i += 8) {
+      for (let i = 0; i < remaining.length; i += 10) {
         if (!active) break;
-        await Promise.all(remaining.slice(i, i + 8).map(loadFrame));
+        await Promise.all(remaining.slice(i, i + 10).map(loadFrame));
       }
     })();
 
     return () => {
       active = false;
       window.removeEventListener("resize", resizeCanvas);
+      frames.forEach((f) => {
+        if (f && typeof f.close === "function") f.close();
+      });
     };
-  }, [isMobile, drawFrame, getBestFrame]);
+  }, [totalFrames, frameFolder, drawBlended, getBestFrame]);
 
-  // Unified smooth scroll animation loop (Desktop canvas + Mobile video)
+  // Unified smooth scroll animation loop (works identically on iOS, Android, and Desktop)
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const overlay = overlayRef.current;
@@ -141,7 +163,7 @@ export default function HeroVideoScroll() {
     let rafId = null;
     let targetProgress = 0;
     let smoothedProgress = 0;
-    let lastDrawnFrame = -1;
+    let lastDrawnExact = -1;
 
     const updateTargetFromScroll = () => {
       const rect = wrapper.getBoundingClientRect();
@@ -150,36 +172,21 @@ export default function HeroVideoScroll() {
     };
 
     const tick = () => {
-      smoothedProgress += (targetProgress - smoothedProgress) * 0.12;
+      smoothedProgress += (targetProgress - smoothedProgress) * 0.095;
 
-      // 0 -> 0.78: scrub animation at a calm, readable pace
+      // 0 -> 0.78: scrub animation across the scroll track
       const animProgress = Math.min(1, smoothedProgress / 0.78);
+      const exactFrame = animProgress * (totalFrames - 1);
 
-      if (!isMobile) {
-        const frameIdx = Math.min(
-          DESKTOP_FRAMES - 1,
-          Math.max(0, Math.round(animProgress * (DESKTOP_FRAMES - 1)))
-        );
-        if (frameIdx !== lastDrawnFrame) {
-          const img = getBestFrame(frameIdx);
-          if (img) {
-            drawFrame(img);
-            lastDrawnFrame = frameIdx;
-          }
-        }
-      } else {
-        const video = videoRef.current;
-        if (
-          video &&
-          video.readyState >= 2 &&
-          video.duration &&
-          Number.isFinite(video.duration) &&
-          !video.seeking
-        ) {
-          const targetTime = animProgress * video.duration;
-          if (Math.abs(video.currentTime - targetTime) > 0.04) {
-            video.currentTime = targetTime;
-          }
+      if (Math.abs(exactFrame - lastDrawnExact) > 0.008) {
+        const idxA = Math.min(totalFrames - 1, Math.max(0, Math.floor(exactFrame)));
+        const idxB = Math.min(totalFrames - 1, idxA + 1);
+        const blend = exactFrame - idxA;
+        const srcA = getBestFrame(idxA);
+        const srcB = getBestFrame(idxB);
+        if (srcA) {
+          drawBlended(srcA, srcB, blend);
+          lastDrawnExact = exactFrame;
         }
       }
 
@@ -210,15 +217,6 @@ export default function HeroVideoScroll() {
       window.lenis.on("scroll", onScroll);
     }
 
-    const video = videoRef.current;
-    const onLoadedData = () => {
-      setVideoReady(true);
-      updateTargetFromScroll();
-    };
-    if (video) {
-      video.addEventListener("loadeddata", onLoadedData);
-    }
-
     rafId = requestAnimationFrame(tick);
 
     return () => {
@@ -226,12 +224,9 @@ export default function HeroVideoScroll() {
       if (typeof window !== "undefined" && window.lenis) {
         window.lenis.off("scroll", onScroll);
       }
-      if (video) {
-        video.removeEventListener("loadeddata", onLoadedData);
-      }
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isMobile, drawFrame, getBestFrame]);
+  }, [totalFrames, drawBlended, getBestFrame]);
 
   const handleSkipToHero = () => {
     const wrapper = wrapperRef.current;
@@ -252,7 +247,7 @@ export default function HeroVideoScroll() {
       <div className={styles.stickyContainer}>
         {/* Instant poster fallback */}
         <Image
-          src="/hero-frames-desktop/frame_000.webp"
+          src={`${frameFolder}/frame_000.webp`}
           alt="Kingsmen Security Officers on Duty in Bangalore"
           fill
           priority
@@ -260,21 +255,8 @@ export default function HeroVideoScroll() {
           className={styles.heroImage}
         />
 
-        {/* Desktop: 90 enhanced WebP frames on hardware canvas (zero lag) */}
-        {!isMobile && <canvas ref={canvasRef} className={styles.canvas} />}
-
-        {/* Mobile: smooth scroll-synced MP4 */}
-        {isMobile && (
-          <video
-            ref={videoRef}
-            src="/248824_gwr_video_mvp.mp4"
-            poster="/hero-frames/frame_0000.webp"
-            muted
-            playsInline
-            preload="auto"
-            className={`${styles.scrollVideo} ${videoReady ? styles.scrollVideoVisible : ""}`}
-          />
-        )}
+        {/* Unified GPU-decoded ImageBitmap canvas (Desktop + iOS/Android) */}
+        <canvas ref={canvasRef} className={styles.canvas} />
 
         <div ref={overlayRef} className={styles.overlay} style={{ opacity: 0 }} />
 

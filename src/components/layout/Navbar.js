@@ -28,7 +28,7 @@ export default function Navbar() {
 
       if (isHomePage) {
         // Hero section begins revealing at ~74% of the scrollable hero track
-        const scrollableFactor = window.innerWidth <= 768 ? 2.0 : 3.4;
+        const scrollableFactor = window.innerWidth <= 768 ? 2.2 : 4.6;
         const heroRevealY = window.innerHeight * scrollableFactor * 0.74;
         setHeroDone(window.scrollY >= heroRevealY);
       } else {

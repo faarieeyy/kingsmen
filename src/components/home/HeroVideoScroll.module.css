@@ -1,12 +1,12 @@
 .wrapper {
-  height: 440vh;
+  height: 560vh;
   position: relative;
   background-color: var(--navy-deep);
 }
 
 @media (max-width: 768px) {
   .wrapper {
-    height: 300vh;
+    height: 320vh;
   }
 }
 
