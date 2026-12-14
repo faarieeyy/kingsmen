@@ -48,7 +48,11 @@ export default function Page() {
             <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Comprehensive Corporate Housekeeping</li>\n                <li>• Technical Maintenance & Operations</li>\n                <li>• Pest Control & Sanitization Services</li>\n                <li>• Waste Management Solutions</li>\n                <li>• Vendor & Contractor Supervision</li>
+                <li>• Comprehensive Corporate Housekeeping</li>
+                <li>• Technical Maintenance &amp; Operations</li>
+                <li>• Pest Control &amp; Sanitization Services</li>
+                <li>• Waste Management Solutions</li>
+                <li>• Vendor &amp; Contractor Supervision</li>
               </ul>
             </FadeIn>
             

@@ -48,7 +48,11 @@ export default function Page() {
             <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• How are your security guards trained?</li>\n                <li>• Do you provide 24/7 supervision?</li>\n                <li>• What is the process for replacing a guard?</li>\n                <li>• Do you offer integrated security and FM?</li>\n                <li>• How quickly can you deploy a team?</li>
+                <li>• How are your security guards trained?</li>
+                <li>• Do you provide 24/7 supervision?</li>
+                <li>• What is the process for replacing a guard?</li>
+                <li>• Do you offer integrated security and FM?</li>
+                <li>• How quickly can you deploy a team?</li>
               </ul>
             </FadeIn>
             

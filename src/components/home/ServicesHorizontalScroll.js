@@ -41,11 +41,31 @@ const services = [
       "Deep Sanitization & Pest Control",
       "Waste & Vendor Management"
     ],
-    img: "/services-images/facility.webp",
+    img: "/images/facility.jpg",
     link: "/services/facility-management"
   },
   {
     num: "03",
+    category: "RISK & INTELLIGENCE",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+    ),
+    title: "INVESTIGATION SERVICES",
+    tagline: "Confidential corporate enquiries, background checks & risk audits.",
+    items: [
+      "Corporate Fraud & Shrinkage Enquiries",
+      "Employee & Vendor Background Checks",
+      "Supply-Chain & Warehouse Leakage Audits",
+      "Confidential Fact-Finding Reports"
+    ],
+    img: "/authentic-photos/boardroom-executive-strategy.webp",
+    link: "/services/investigation"
+  },
+  {
+    num: "04",
     category: "SPECIALIZED CARE",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -64,7 +84,7 @@ const services = [
     link: "/services/geriatric-service"
   },
   {
-    num: "04",
+    num: "05",
     category: "ELECTRONIC SURVEILLANCE",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -84,7 +104,7 @@ const services = [
     link: "/services/cctv"
   },
   {
-    num: "05",
+    num: "06",
     category: "INDUSTRIAL MANPOWER",
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -94,7 +114,7 @@ const services = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
     ),
-    title: "MAN POWER SERVICE",
+    title: "MANPOWER SERVICE",
     tagline: "Thoroughly verified workforce for warehousing & manufacturing.",
     items: [
       "Dark Stores & Quick Fulfillment",
@@ -112,20 +132,25 @@ export default function ServicesHorizontalScroll() {
   const trackRef = useRef(null);
   const [scrollRange, setScrollRange] = useState(0);
   const [activeCard, setActiveCard] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const updateScrollRange = () => {
-      if (trackRef.current) {
+    const updateLayout = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (!mobile && trackRef.current) {
         const totalWidth = trackRef.current.scrollWidth;
         const viewportWidth = window.innerWidth;
         const maxScroll = Math.max(0, totalWidth - viewportWidth + 60);
         setScrollRange(maxScroll);
+      } else {
+        setScrollRange(0);
       }
     };
 
-    updateScrollRange();
-    window.addEventListener("resize", updateScrollRange);
-    return () => window.removeEventListener("resize", updateScrollRange);
+    updateLayout();
+    window.addEventListener("resize", updateLayout);
+    return () => window.removeEventListener("resize", updateLayout);
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -180,7 +205,7 @@ export default function ServicesHorizontalScroll() {
         </div>
         
         <div className={styles.moverWrapper}>
-          <motion.div style={{ x }} className={styles.scrollMover} ref={trackRef}>
+          <motion.div style={isMobile ? undefined : { x }} className={styles.scrollMover} ref={trackRef}>
             <div className={styles.track}>
               {services.map((service, idx) => (
                 <Link

@@ -1,183 +1,76 @@
-import Link from "next/link";
-import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
-import styles from "../../page.module.css";
+import LandingPageTemplate from "@/components/templates/LandingPageTemplate";
 
 export const metadata = {
-  title: "Facility Management & Housekeeping Services in Bangalore | Kingsmen",
-  description: "Comprehensive facility management, mechanized housekeeping, deep sanitization, and asset maintenance for corporate campuses, warehouses, and apartments in Bangalore.",
+  title: "Facility Management & Housekeeping in Bangalore",
+  description:
+    "Integrated facility management, corporate housekeeping, deep sanitization, and technical maintenance services across Bangalore.",
+  alternates: {
+    canonical: "/services/facility-management",
+  },
 };
 
-const capabilities = [
-  {
-    title: "Mechanized Housekeeping & Deep Sanitization",
-    desc: "Industrial single-disc scrubbers, HEPA vacuuming, automated floor polishers, and hospital-grade eco-friendly chemicals for spotless premises.",
-  },
-  {
-    title: "Electromechanical & MEP Maintenance",
-    desc: "Proactive HVAC inspection, diesel generator operations, plumbing maintenance, and uninterrupted electrical switchboard monitoring.",
-  },
-  {
-    title: "Waste Management & Sustainability",
-    desc: "Systematic solid waste segregation, wet-waste composting coordination, and statutory compliance with municipal environmental guidelines.",
-  },
-  {
-    title: "Dedicated On-Site Facility Manager",
-    desc: "Senior facility executive assigned to oversee day-to-day operations, vendor audits, inventory tracking, and client SLA compliance.",
-  },
-];
-
-const sectorsServed = [
-  "Corporate IT Campuses & Commercial Office Complexes",
-  "Residential Gated High-Rise Communities & Societies",
-  "Large Logistics Centers, Dark Stores & Warehouses",
-  "Manufacturing Plants & Pharmaceutical Production Facilities",
-  "Educational Institutions, Colleges & Universities",
-  "Hospitals, Specialty Clinics & Healthcare Centers",
-];
-
-export default function Page() {
+export default function FacilityManagementPage() {
   return (
-    <>
-      {/* Hero Banner */}
-      <section className={styles.hero} style={{ minHeight: "55vh" }}>
-        <div className={styles.heroBackground}>
-          <Image
-            src="/services-images/facility.webp"
-            alt="Facility Management & Housekeeping"
-            fill
-            style={{ objectFit: "cover" }}
-            priority
-          />
-        </div>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <FadeIn delay={0.2} y={20}>
-              <span className={styles.eyebrow}>INTEGRATED SERVICES</span>
-            </FadeIn>
-            <h1 className={styles.headline}>
-              <FadeIn delay={0.3} y={20}>
-                <span>FACILITY MANAGEMENT</span>{" "}
-                <span className={styles.goldText}>& HOUSEKEEPING.</span>
-              </FadeIn>
-            </h1>
-            <FadeIn delay={0.4} y={20}>
-              <p className={styles.supportCopy}>
-                Complete mechanized housekeeping, building maintenance, and operational support keeping your commercial, industrial, and residential premises pristine.
-              </p>
-              <Link href="/security-audit-bangalore" className="primary-btn">
-                REQUEST SITE ASSESSMENT
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content Section */}
-      <section className="section" style={{ backgroundColor: "var(--navy-midnight)" }}>
-        <div className="container">
-          <FadeIn y={20}>
-            <h2 className={styles.introStatement} style={{ marginBottom: "16px" }}>
-              ENTERPRISE FACILITY OPERATIONS & CARE
-            </h2>
-            <p style={{ maxWidth: "750px", color: "rgba(255, 255, 255, 0.75)", marginBottom: "48px", lineHeight: "1.6" }}>
-              A clean, well-maintained workspace boosts operational productivity and leaves a lasting impression on clients and residents. Kingsmen delivers end-to-end facility solutions.
-            </p>
-          </FadeIn>
-
-          {/* 4 Feature Cards */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
-              marginBottom: "60px",
-            }}
-          >
-            {capabilities.map((cap, idx) => (
-              <FadeIn key={idx} delay={0.15 * idx} y={20}>
-                <div
-                  style={{
-                    backgroundColor: "rgba(5, 16, 36, 0.7)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "30px 26px",
-                    height: "100%",
-                    boxSizing: "border-box",
-                  }}
-                >
-                  <h3
-                    style={{
-                      fontSize: "1.2rem",
-                      fontWeight: "700",
-                      color: "var(--white)",
-                      marginBottom: "12px",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                    }}
-                  >
-                    {cap.title}
-                  </h3>
-                  <p style={{ color: "rgba(255, 255, 255, 0.75)", fontSize: "0.92rem", lineHeight: "1.6", margin: 0 }}>
-                    {cap.desc}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-
-          {/* Sectors Served Grid */}
-          <FadeIn y={20}>
-            <div
-              style={{
-                backgroundColor: "rgba(5, 16, 36, 0.5)",
-                border: "1px solid rgba(255, 255, 255, 0.06)",
-                borderRadius: "var(--radius-lg)",
-                padding: "40px",
-              }}
-            >
-              <h3 style={{ fontSize: "1.4rem", fontWeight: "800", color: "#FFD700", marginBottom: "20px", textTransform: "uppercase" }}>
-                Facilities Managed Across Bangalore
-              </h3>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-                  gap: "14px",
-                }}
-              >
-                {sectorsServed.map((sector, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      color: "rgba(255, 255, 255, 0.88)",
-                      fontSize: "0.95rem",
-                    }}
-                  >
-                    <span style={{ color: "#FFD700", fontSize: "1.2rem" }}>•</span>
-                    <span>{sector}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* CTA Row */}
-          <div style={{ marginTop: "50px", textAlign: "center" }}>
-            <FadeIn y={15}>
-              <Link href="/contact" className="primary-btn" style={{ marginRight: "16px" }}>
-                REQUEST FACILITY QUOTE
-              </Link>
-              <Link href="/services" className={styles.secondaryBtn}>
-                VIEW ALL SERVICES
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-    </>
+    <LandingPageTemplate
+      eyebrow="INTEGRATED FACILITY MANAGEMENT"
+      headline="Facility Management Services in Bangalore"
+      supportCopy="Complete corporate housekeeping, deep sanitization, pantry management, and preventive building maintenance across Bangalore."
+      heroImage="/images/facility.jpg"
+      heroAlt="Kingsmen Facility Management Services in Bangalore"
+      urlPath="/services/facility-management"
+      breadcrumbName="Facility Management"
+      serviceName="Integrated Facility Management & Housekeeping in Bangalore"
+      serviceDescription="Corporate housekeeping, deep cleaning, pest control, waste management, and building maintenance for offices, apartments, and hospitals in Bangalore."
+      defaultSiteType="Corporate Office / Tech Park"
+      keyFeatures={[
+        "Daily Corporate Housekeeping & Restroom Hygiene Audits",
+        "Mechanized Floor Scrubbing, Carpet & Facade Cleaning",
+        "Pantry, Cafeteria & Office Support Staff",
+        "Deep Sanitization & Scheduled Pest Control",
+        "Preventive Electrical, Plumbing & HVAC Upkeep",
+        "Eco-Friendly, Hospital-Grade Cleaning Consumables",
+      ]}
+      overviewParagraphs={[
+        "A clean, well-maintained workplace directly impacts employee productivity, tenant satisfaction, and client impressions. Kingsmen delivers structured facility management and housekeeping services for corporate offices, tech parks, hospitals, schools, and residential communities across Bangalore.",
+        "Our trained housekeeping teams work on scheduled checklists—covering morning pre-opening prep, hourly washroom hygiene checks, pantry upkeep, and end-of-day deep cleaning—supervised by dedicated site leads.",
+        "By combining security guarding and facility management under one roof, Bangalore admin and RWA teams eliminate vendor coordination headaches and gain single-point SLA accountability.",
+      ]}
+      deploymentSteps={[
+        {
+          title: "Facility Walkthrough & Scope Audit",
+          detail: "We measure floor area, washroom count, footfall, and specialized maintenance needs.",
+        },
+        {
+          title: "Checklist & Consumables Plan",
+          detail: "We define daily/weekly/monthly cleaning schedules and chemical/equipment requirements.",
+        },
+        {
+          title: "Trained Staff & Supervisor Induction",
+          detail: "Verified housekeeping staff are inducted on hygiene standards, safety signage, and waste segregation.",
+        },
+        {
+          title: "Daily Audits & Quality Scoring",
+          detail: "Site supervisors inspect washrooms, lobbies, and common areas daily with monthly client reviews.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "Do you supply cleaning machines and chemicals as part of the contract?",
+          a: "Yes. We can provide a full-service package including mechanized scrubbers, vacuum equipment, and eco-friendly consumables, or deploy manpower using client-supplied stock.",
+        },
+        {
+          q: "Can we bundle security guards and housekeeping into one contract?",
+          a: "Yes. Many Bangalore offices, apartments, and hospitals choose our integrated security + facility management model for streamlined billing and supervision.",
+        },
+        {
+          q: "Are your housekeeping staff background verified?",
+          a: "Yes. All facility management personnel undergo identity, address, and police verification along with PF/ESI compliance.",
+        },
+        {
+          q: "Which areas in Bangalore do you cover for facility management?",
+          a: "We serve Marathahalli, Whitefield, Outer Ring Road, Electronic City, Koramangala, Indiranagar, HSR Layout, Hebbal, and Peenya.",
+        },
+      ]}
+    />
   );
 }

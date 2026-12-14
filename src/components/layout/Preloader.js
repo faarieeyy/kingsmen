@@ -8,7 +8,7 @@ export default function Preloader() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1500); // Short loading time as requested
+    }, 1400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -19,15 +19,15 @@ export default function Preloader() {
           className="preloader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.65, ease: "easeInOut" }}
         >
           <div className="preloader-content">
-            <h1 className="preloader-text">KINGSMEN</h1>
-            <motion.div 
+            <div className="preloader-text">KINGSMEN</div>
+            <motion.div
               className="preloader-line"
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
-              transition={{ duration: 1.2, ease: "easeInOut" }}
+              transition={{ duration: 1.1, ease: "easeInOut" }}
             />
           </div>
         </motion.div>

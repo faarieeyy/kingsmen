@@ -1,75 +1,76 @@
-import Link from "next/link";
-import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
-import styles from "../page.module.css";
+import LandingPageTemplate from "@/components/templates/LandingPageTemplate";
 
 export const metadata = {
   title: "Apartment Security Services in Bangalore",
-  description: "Gated community and apartment security services in Bangalore. 24/7 protection, visitor management, and peace of mind.",
+  description:
+    "PSARA-compliant gated community and apartment security services in Bangalore. 24/7 gate control, MyGate/NoBrokerHood visitor verification, and night patrolling.",
+  alternates: {
+    canonical: "/apartment-security-services-bangalore",
+  },
 };
 
-export default function Page() {
+export default function ApartmentSecurityPage() {
   return (
-    <>
-      <section className={styles.hero} style={{ minHeight: '60vh' }}>
-        <div className={styles.heroBackground}>
-          <Image src="/authentic-photos/guard-profile-lineup.webp" alt="Apartment and Residential Security Services in Bangalore" fill style={{ objectFit: "cover" }} priority />
-        </div>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <FadeIn delay={0.2}>
-              <span className={styles.eyebrow}>APARTMENT SECURITY</span>
-            </FadeIn>
-            <h1 className={styles.headline}>
-              <FadeIn delay={0.3}><span>Apartment Security Services</span></FadeIn>
-              <FadeIn delay={0.4}><span>in Bangalore</span></FadeIn>
-            </h1>
-            <FadeIn delay={0.5}>
-              <p className={styles.supportCopy}>
-                Gated community and apartment security services in Bangalore. 24/7 protection, visitor management, and peace of mind.
-              </p>
-              <Link href="/security-audit-bangalore" className="primary-btn">
-                REQUEST FREE SITE ASSESSMENT
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <FadeIn y={30}>
-            <h2 className={styles.introStatement} style={{ marginBottom: '60px' }}>
-              OPERATIONAL EXCELLENCE & EXPERTISE
-            </h2>
-          </FadeIn>
-
-          <div className={styles.bentoGrid}>
-            <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
-              <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Digital Visitor Management Integration</li>\n                <li>• 24/7 Gate & Access Control</li>\n                <li>• Night Patrolling & Perimeter Checks</li>\n                <li>• Fire Safety & Emergency Response</li>\n                <li>• Courteous Resident Interaction</li>
-              </ul>
-            </FadeIn>
-            
-            <FadeIn delay={0.4} y={30} className={styles.bentoCard}>
-              <p style={{ marginBottom: '15px' }}>
-                Securing an apartment complex requires a balance of vigilance and hospitality. Kingsmen provides specialized security teams for gated communities that prioritize resident safety while managing visitors efficiently.
-              </p>
-              <p>
-                Our personnel are trained in modern visitor management systems, access control, and emergency response, ensuring peace of mind for all residents around the clock.
-              </p>
-              <h3 style={{ marginTop: '30px', color: 'var(--accent)', marginBottom: '15px', fontSize: '1.2rem' }}>Our Deployment Process:</h3>
-              <ol style={{ paddingLeft: '20px', fontSize: '1rem', color: 'rgba(255,255,255,0.8)' }}>
-                <li>Comprehensive Site Assessment</li>
-                <li>Customized Deployment Plan</li>
-                <li>Rigorous Verification & Induction</li>
-                <li>Deployment & 24/7 Supervision</li>
-              </ol>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-    </>
+    <LandingPageTemplate
+      eyebrow="APARTMENT & GATED COMMUNITY SECURITY"
+      headline="Apartment Security Services in Bangalore"
+      supportCopy="24/7 gate control, digital visitor verification, and disciplined night patrolling for residential apartments and gated communities across Bangalore."
+      heroImage="/authentic-photos/guard-profile-lineup.webp"
+      heroAlt="Kingsmen Apartment Security Guards in Bangalore"
+      urlPath="/apartment-security-services-bangalore"
+      breadcrumbName="Apartment Security Services"
+      serviceName="Apartment & Gated Community Security Services in Bangalore"
+      serviceDescription="PSARA-compliant residential security guards, gate management, and night patrol supervision for apartment complexes and villa communities across Bangalore."
+      defaultSiteType="Residential Apartment / Gated Community"
+      keyFeatures={[
+        "Digital Visitor Management Integration (MyGate, NoBrokerHood, Adda)",
+        "24/7 Main Gate, Basement & Tower Lobby Access Control",
+        "Scheduled Night Patrolling & Perimeter Boundary Checks",
+        "Delivery, Cab & Vendor Verification Protocols",
+        "Fire Safety, Lift Rescue & Medical Emergency First Response",
+        "Courteous, Uniformed Interaction with Residents & Guests",
+      ]}
+      overviewParagraphs={[
+        "Securing a residential apartment complex or villa community in Bangalore requires balancing strict access control with courteous hospitality for residents, senior citizens, and children. At Kingsmen, our residential security teams are trained to manage high daily footfall from delivery riders, domestic staff, and visitors without creating gate bottlenecks.",
+        "Whether your RWA manages a 150-unit apartment in Marathahalli or a multi-tower township along Whitefield, Outer Ring Road, Sarjapur Road, or Hebbal, our guards operate with clear post orders, digital attendance, and unannounced night checks by our mobile field officers.",
+        "Every guard deployed to a residential site undergoes police verification, background checks, and soft-skills induction covering emergency escalation, basement parking monitoring, and CCTV room coordination.",
+      ]}
+      deploymentSteps={[
+        {
+          title: "On-Site Gate & Perimeter Walkthrough",
+          detail: "Our operations team inspects entry/exit gates, basement ramps, boundary walls, and CCTV blind spots.",
+        },
+        {
+          title: "RWA Post-Order & Shift Planning",
+          detail: "We map 8-hour or 12-hour shifts, gate-pass rules, and delivery holding zones with your managing committee.",
+        },
+        {
+          title: "Verified Induction & App Training",
+          detail: "Police-verified guards are inducted on your visitor app (MyGate/NoBrokerHood) and emergency contact matrix.",
+        },
+        {
+          title: "24/7 Field Supervision & Relievers",
+          detail: "Dedicated field officers conduct surprise night inspections and provide standby relievers for zero post vacancies.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "Are your apartment security guards trained on MyGate and NoBrokerHood?",
+          a: "Yes. All guards assigned to gated communities are trained on smartphone-based visitor management apps including MyGate, NoBrokerHood, and Adda before deployment.",
+        },
+        {
+          q: "How do you handle night-shift alertness in residential complexes?",
+          a: "Our Bangalore field officers conduct unannounced night patrols and surprise checks across residential sites, supported by our 24/7 command center.",
+        },
+        {
+          q: "What happens if a regular gate guard takes leave?",
+          a: "Kingsmen maintains a trained pool of standby relievers in each Bangalore zone so your apartment gate is never left unmanned.",
+        },
+        {
+          q: "Which Bangalore residential areas do you cover?",
+          a: "We serve apartments and villa communities across Whitefield, Marathahalli, Outer Ring Road, Bellandur, Sarjapur Road, Koramangala, Indiranagar, Electronic City, Hebbal, and Yelahanka.",
+        },
+      ]}
+    />
   );
 }

@@ -32,7 +32,7 @@ const divisions = [
         ]
       },
       {
-        name: "Man Power Service",
+        name: "Manpower Service",
         link: "/services/man-power",
         sectors: [
           "For Dark stores",
@@ -59,6 +59,15 @@ const divisions = [
           "Warehouses, Industry & factory",
           "Educational Institutions",
           "Commercial Shops"
+        ]
+      },
+      {
+        name: "Investigation Services",
+        link: "/services/investigation",
+        sectors: [
+          "Corporate enquiries",
+          "Background verification",
+          "Shrinkage & risk audits"
         ]
       },
       {

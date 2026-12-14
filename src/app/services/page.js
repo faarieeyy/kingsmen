@@ -25,7 +25,7 @@ const serviceCards = [
   {
     title: "Facility Management & Housekeeping",
     href: "/services/facility-management",
-    image: "/services-images/facility.webp",
+    image: "/images/facility.jpg",
     items: [
       "Corporate offices",
       "Apartments",
@@ -34,6 +34,17 @@ const serviceCards = [
       "Commercial Shops"
     ],
     delay: 0.2
+  },
+  {
+    title: "Investigation Services",
+    href: "/services/investigation",
+    image: "/authentic-photos/boardroom-executive-strategy.webp",
+    items: [
+      "Corporate Fraud & Shrinkage Enquiries",
+      "Employee & Vendor Background Checks",
+      "Supply-Chain & Risk Audits"
+    ],
+    delay: 0.25
   },
   {
     title: "Geriatric Service",
@@ -57,7 +68,7 @@ const serviceCards = [
     delay: 0.4
   },
   {
-    title: "Man Power Service",
+    title: "Manpower Service",
     href: "/services/man-power",
     image: "/services-images/manpower.webp",
     items: [
@@ -131,8 +142,9 @@ export default function Page() {
                         src={service.image}
                         alt={service.title}
                         fill
+                        quality={95}
                         style={{ objectFit: "cover" }}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
                     <div className={styles.serviceOverlay}></div>

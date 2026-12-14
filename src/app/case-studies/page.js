@@ -1,73 +1,92 @@
 import Link from "next/link";
 import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
 import styles from "../page.module.css";
+import SiteAssessmentForm from "@/components/forms/SiteAssessmentForm";
 
 export const metadata = {
-  title: "Security & Facility Management Case Studies",
-  description: "Read how Kingsmen delivers real-world security and facility management solutions for clients across Bangalore.",
+  title: "Client Sectors & Track Record",
+  description:
+    "Explore the sectors Kingsmen serves across Bangalore — corporate offices, industrial plants, apartments, hospitals, schools, and warehouses.",
+  alternates: {
+    canonical: "/case-studies",
+  },
 };
 
-export default function Page() {
+export default function CaseStudiesPage() {
   return (
     <>
-      <section className={styles.hero} style={{ minHeight: '60vh' }}>
+      <section className={styles.hero} style={{ minHeight: "55vh" }}>
         <div className={styles.heroBackground}>
-          <Image src="/authentic-photos/boardroom-leadership-meeting.webp" alt="Security & Facility Management Case Studies" fill style={{ objectFit: "cover" }} priority />
+          <Image
+            src="/authentic-photos/boardroom-leadership-meeting.webp"
+            alt="Kingsmen Security Operations & Client Sectors in Bangalore"
+            fill
+            style={{ objectFit: "cover" }}
+            priority
+          />
         </div>
         <div className="container">
           <div className={styles.heroContent}>
-            <FadeIn delay={0.2}>
-              <span className={styles.eyebrow}>OUR WORK</span>
-            </FadeIn>
+            <span className={styles.eyebrow}>OUR TRACK RECORD</span>
             <h1 className={styles.headline}>
-              <FadeIn delay={0.3}><span>Security & Facility</span></FadeIn>
-              <FadeIn delay={0.4}><span>Management Case Studies</span></FadeIn>
+              <span>Client Sectors &amp;</span>{" "}
+              <span>Operational Standards</span>
             </h1>
-            <FadeIn delay={0.5}>
-              <p className={styles.supportCopy}>
-                Read how Kingsmen delivers real-world security and facility management solutions for clients across Bangalore.
-              </p>
-              <Link href="/security-audit-bangalore" className="primary-btn">
-                REQUEST FREE SITE ASSESSMENT
-              </Link>
-            </FadeIn>
+            <p className={styles.supportCopy}>
+              Structured security and facility management deployments across Bangalore&apos;s key commercial, residential, and industrial corridors.
+            </p>
+            <Link href="/security-audit-bangalore" className="primary-btn">
+              REQUEST FREE SITE ASSESSMENT
+            </Link>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <FadeIn y={30}>
-            <h2 className={styles.introStatement} style={{ marginBottom: '60px' }}>
-              OPERATIONAL EXCELLENCE & EXPERTISE
-            </h2>
-          </FadeIn>
-
-          <div className={styles.bentoGrid}>
-            <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
-              <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Corporate Campus Security Overhauls</li>\n                <li>• Industrial Plant Theft Reduction Programs</li>\n                <li>• Gated Community Access Modernization</li>\n                <li>• Large-Scale Event Crowd Management</li>\n                <li>• Integrated Facility Management Transitions</li>
+          <div className={styles.bentoGrid} style={{ marginBottom: "56px" }}>
+            <div className={styles.bentoCard}>
+              <h2 style={{ fontSize: "1.5rem", marginBottom: "20px", color: "var(--accent)" }}>
+                Sectors We Serve in Bangalore
+              </h2>
+              <ul
+                style={{
+                  listStyle: "none",
+                  fontSize: "1.05rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "14px",
+                  padding: 0,
+                }}
+              >
+                <li>• Corporate Offices &amp; IT Tech Parks (ORR, Whitefield, Electronic City)</li>
+                <li>• Industrial Manufacturing Plants (Peenya, Bommasandra, Hosur Road)</li>
+                <li>• Gated Residential Communities &amp; Apartments</li>
+                <li>• Warehouses, Cold Storage &amp; Logistics Hubs</li>
+                <li>• Hospitals, Clinics &amp; Educational Campuses</li>
               </ul>
-            </FadeIn>
-            
-            <FadeIn delay={0.4} y={30} className={styles.bentoCard}>
-              <p style={{ marginBottom: '15px' }}>
-                With over 25 years of experience, Kingsmen has successfully secured and managed hundreds of facilities across Bangalore, ranging from massive industrial plants to premium corporate offices.
+            </div>
+
+            <div className={styles.bentoCard}>
+              <h2 style={{ fontSize: "1.5rem", marginBottom: "16px", color: "var(--accent)" }}>
+                Client References Available on Request
+              </h2>
+              <p style={{ marginBottom: "15px", lineHeight: 1.7 }}>
+                For confidentiality and site security, we share verified client references and deployment
+                case details directly during our site assessment and procurement discussions.
               </p>
-              <p>
-                Explore our case studies to see how our rigorous training, continuous supervision, and strategic deployment have solved complex security and facility management challenges for our clients.
+              <p style={{ lineHeight: 1.7 }}>
+                Contact our operations desk or submit the assessment form below to receive sector-relevant
+                references for your facility type in Bangalore.
               </p>
-              <h3 style={{ marginTop: '30px', color: 'var(--accent)', marginBottom: '15px', fontSize: '1.2rem' }}>Our Deployment Process:</h3>
-              <ol style={{ paddingLeft: '20px', fontSize: '1rem', color: 'rgba(255,255,255,0.8)' }}>
-                <li>Comprehensive Site Assessment</li>
-                <li>Customized Deployment Plan</li>
-                <li>Rigorous Verification & Induction</li>
-                <li>Deployment & 24/7 Supervision</li>
-              </ol>
-            </FadeIn>
+            </div>
           </div>
+
+          <SiteAssessmentForm
+            source="case-studies-page"
+            heading="Request Client References & Site Assessment"
+            subheading="Share your facility type and area in Bangalore to receive relevant deployment references and a site walkthrough."
+          />
         </div>
       </section>
     </>

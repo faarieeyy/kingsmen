@@ -1,75 +1,76 @@
-import Link from "next/link";
-import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
-import styles from "../page.module.css";
+import LandingPageTemplate from "@/components/templates/LandingPageTemplate";
 
 export const metadata = {
   title: "Corporate Security Services in Bangalore",
-  description: "Corporate office security services in Bangalore. Professional, smartly uniformed personnel for a secure corporate environment.",
+  description:
+    "PSARA-compliant corporate security guards, executive lobby protection, and access control for IT tech parks and offices in Bangalore.",
+  alternates: {
+    canonical: "/corporate-security-services-bangalore",
+  },
 };
 
-export default function Page() {
+export default function CorporateSecurityPage() {
   return (
-    <>
-      <section className={styles.hero} style={{ minHeight: '60vh' }}>
-        <div className={styles.heroBackground}>
-          <Image src="/authentic-photos/corporate-guards-salute-wide.webp" alt="Corporate Security Services in Bangalore" fill style={{ objectFit: "cover" }} priority />
-        </div>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <FadeIn delay={0.2}>
-              <span className={styles.eyebrow}>CORPORATE SECURITY</span>
-            </FadeIn>
-            <h1 className={styles.headline}>
-              <FadeIn delay={0.3}><span>Corporate Security Services</span></FadeIn>
-              <FadeIn delay={0.4}><span>in Bangalore</span></FadeIn>
-            </h1>
-            <FadeIn delay={0.5}>
-              <p className={styles.supportCopy}>
-                Corporate office security services in Bangalore. Professional, smartly uniformed personnel for a secure corporate environment.
-              </p>
-              <Link href="/security-audit-bangalore" className="primary-btn">
-                REQUEST FREE SITE ASSESSMENT
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <FadeIn y={30}>
-            <h2 className={styles.introStatement} style={{ marginBottom: '60px' }}>
-              OPERATIONAL EXCELLENCE & EXPERTISE
-            </h2>
-          </FadeIn>
-
-          <div className={styles.bentoGrid}>
-            <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
-              <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Smartly Uniformed & Articulate Guards</li>\n                <li>• Corporate Reception & Front Desk Security</li>\n                <li>• Employee & Visitor Access Control</li>\n                <li>• CCTV Monitoring & Surveillance</li>\n                <li>• Executive Protection Services</li>
-              </ul>
-            </FadeIn>
-            
-            <FadeIn delay={0.4} y={30} className={styles.bentoCard}>
-              <p style={{ marginBottom: '15px' }}>
-                The first point of contact at any corporate office should exude professionalism. Kingsmen provides smartly uniformed, highly trained corporate security personnel who represent your brand with excellence.
-              </p>
-              <p>
-                We focus on seamless access control, executive protection, and discreet surveillance, ensuring a safe and welcoming environment for your employees and high-profile clients.
-              </p>
-              <h3 style={{ marginTop: '30px', color: 'var(--accent)', marginBottom: '15px', fontSize: '1.2rem' }}>Our Deployment Process:</h3>
-              <ol style={{ paddingLeft: '20px', fontSize: '1rem', color: 'rgba(255,255,255,0.8)' }}>
-                <li>Comprehensive Site Assessment</li>
-                <li>Customized Deployment Plan</li>
-                <li>Rigorous Verification & Induction</li>
-                <li>Deployment & 24/7 Supervision</li>
-              </ol>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-    </>
+    <LandingPageTemplate
+      eyebrow="CORPORATE & TECH PARK SECURITY"
+      headline="Corporate Security Services in Bangalore"
+      supportCopy="Disciplined, PSARA-compliant corporate security officers for IT tech parks, Global Capability Centers, and corporate campuses across Bangalore."
+      heroImage="/authentic-photos/guard-uniform-cadres.webp"
+      heroAlt="Corporate Security Officers in Bangalore"
+      urlPath="/corporate-security-services-bangalore"
+      breadcrumbName="Corporate Security Services"
+      serviceName="Corporate Security Services in Bangalore"
+      serviceDescription="Corporate office and IT tech park security guarding, visitor badge management, boom-barrier control, and 24/7 command center supervision in Bangalore."
+      defaultSiteType="Corporate Office / Tech Park"
+      keyFeatures={[
+        "Executive Reception & Turnstile Access Control",
+        "Visitor Badge Issuance & Contractor Escort Protocols",
+        "Boom-Barrier & Basement Parking Vehicle Screening",
+        "Asset & Laptop Movement Register Compliance",
+        "Fire Warden Support & Floor Evacuation Drills",
+        "Ex-Army & Ex-Air Force Led Field Supervision",
+      ]}
+      overviewParagraphs={[
+        "Corporate offices and IT campuses along Outer Ring Road, Whitefield, Bellandur, and Electronic City require security teams that understand enterprise compliance, SLA accountability, and professional corporate etiquette.",
+        "Kingsmen deploys thoroughly verified, smartly uniformed security officers and shift supervisors who integrate seamlessly with your workplace administration team. From managing morning peak-hour turnstile traffic to securing server rooms and late-night shift operations, our personnel follow documented Standard Operating Procedures.",
+        "Led by Ex-Army and Ex-Air Force leadership, we back every corporate deployment with regular field inspections, statutory PF/ESI/PSARA compliance, and rapid reliever support.",
+      ]}
+      deploymentSteps={[
+        {
+          title: "Campus & Access Audit",
+          detail: "We review reception desks, turnstiles, loading docks, server rooms, and basement entry points.",
+        },
+        {
+          title: "SOP & SLA Alignment",
+          detail: "We draft site-specific post orders covering visitor badges, asset passes, and night-shift cab escort policies.",
+        },
+        {
+          title: "Background-Verified Induction",
+          detail: "Police-verified personnel with strong communication skills are inducted on your access hardware and fire panels.",
+        },
+        {
+          title: "24/7 Supervision & Monthly Reviews",
+          detail: "Field officers audit shift handovers and provide monthly compliance and attendance reports to your Admin/Facilities team.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "Are your corporate security guards PSARA and police verified?",
+          a: "Yes. All guards undergo mandatory police verification, address checks, and statutory compliance (PF, ESI, Minimum Wages) required by corporate procurement teams.",
+        },
+        {
+          q: "Can your guards manage digital visitor kiosks and access cards?",
+          a: "Yes. Our corporate desk officers are trained to operate visitor management tablets, RFID turnstiles, and boom-barrier systems.",
+        },
+        {
+          q: "Do you provide bilingual or English-speaking lobby guards?",
+          a: "Yes. For reception and executive floor posts, we assign well-spoken officers fluent in English, Kannada, and Hindi.",
+        },
+        {
+          q: "Which IT corridors in Bangalore do you serve?",
+          a: "We serve tech parks and corporate offices across Outer Ring Road (ORR), Whitefield, Marathahalli, Bellandur, Electronic City, Koramangala, Indiranagar, and Hebbal.",
+        },
+      ]}
+    />
   );
 }

@@ -378,24 +378,63 @@
 }
 
 @media (max-width: 768px) {
+  .scrollWrapper {
+    height: auto;
+    padding: 56px 0;
+  }
+
   .stickyContainer {
-    padding-top: 60px;
+    position: static;
+    height: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .scrollIndicator {
+    display: none;
   }
 
   .introStatement {
     font-size: 1.7rem;
   }
 
-  .cardLink {
-    width: 300px;
+  .moverWrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    scrollbar-width: none;
   }
 
-  .card {
-    height: 420px;
-    padding: 26px 20px;
+  .moverWrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollMover {
+    width: max-content;
+    transform: none !important;
   }
 
   .track {
-    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: max-content;
+    padding: 12px 20px 20px 20px;
+    box-sizing: border-box;
+  }
+
+  .cardLink {
+    width: 80vw;
+    max-width: 320px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .card {
+    height: 390px;
+    padding: 24px 20px;
   }
 }

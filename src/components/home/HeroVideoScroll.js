@@ -1,53 +1,44 @@
 "use client";
+
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./HeroVideoScroll.module.css";
 
-const TOTAL_FRAMES = 181;
+const DESKTOP_FRAMES = 90;
 
 export default function HeroVideoScroll() {
-  const containerRef = useRef(null);
+  const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
+  const videoRef = useRef(null);
+  const overlayRef = useRef(null);
+  const contentRef = useRef(null);
+  const skipBtnRef = useRef(null);
   const imagesRef = useRef([]);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
-  // Direct 1:1 mapping with Lenis smooth scroll progress
-  // Plays smoothly through all 181 frames over 0 -> 0.72 of the scroll track
-  const frameIndexMotion = useTransform(scrollYProgress, [0, 0.72], [0, TOTAL_FRAMES - 1], {
-    clamp: true,
-  });
-
-  // Video overlay gradient: completely transparent during playback, fades in as video concludes
-  const overlayOpacity = useTransform(scrollYProgress, [0.72, 0.82], [0, 0.85]);
-
-  // Main brand content fades in seamlessly once video playback has finished
-  const contentOpacity = useTransform(scrollYProgress, [0.74, 0.84, 1], [0, 1, 1]);
-  const contentY = useTransform(scrollYProgress, [0.74, 0.84], ["35px", "0px"]);
-
-  // Render a frame image onto the canvas with crisp high-DPR cover-fit
   const drawFrame = useCallback((img) => {
     const canvas = canvasRef.current;
     if (!canvas || !img || !img.complete || !img.naturalWidth) return;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-
     const cw = canvas.width;
     const ch = canvas.height;
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
-
     if (!iw || !ih) return;
 
-    // Cover math preserving aspect ratio
     const scale = Math.max(cw / iw, ch / ih);
     const nw = iw * scale;
     const nh = ih * scale;
@@ -57,166 +48,240 @@ export default function HeroVideoScroll() {
     ctx.drawImage(img, nx, ny, nw, nh);
   }, []);
 
-  // Helper to get target frame or closest loaded neighbor to prevent any freeze/skip
   const getBestFrame = useCallback((targetIdx) => {
     const images = imagesRef.current;
-    if (!images || !images.length) return null;
-
-    // 1. Exact frame match if complete
+    if (!images.length) return null;
     if (images[targetIdx]?.complete && images[targetIdx]?.naturalWidth > 0) {
       return images[targetIdx];
     }
-
-    // 2. Search backward first (natural continuity), then forward
-    for (let offset = 1; offset < 30; offset++) {
+    for (let offset = 1; offset < DESKTOP_FRAMES; offset++) {
       const prev = targetIdx - offset;
       if (prev >= 0 && images[prev]?.complete && images[prev]?.naturalWidth > 0) {
         return images[prev];
       }
       const next = targetIdx + offset;
-      if (next < TOTAL_FRAMES && images[next]?.complete && images[next]?.naturalWidth > 0) {
+      if (next < DESKTOP_FRAMES && images[next]?.complete && images[next]?.naturalWidth > 0) {
         return images[next];
       }
     }
-
-    return images[0]?.complete ? images[0] : null;
+    return null;
   }, []);
 
-  // Detect mobile device
+  // Desktop: preload & decode 90 enhanced WebP frames for zero-lag canvas scrubbing
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobileDevice(window.innerWidth <= 768);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Preload frames with prioritized 2-phase loading (keyframes first for instant readiness)
-  useEffect(() => {
+    if (isMobile) return;
     let active = true;
-    const folder = isMobileDevice ? "/hero-frames-mobile" : "/hero-frames";
-    const images = new Array(TOTAL_FRAMES);
+    const images = new Array(DESKTOP_FRAMES);
     imagesRef.current = images;
 
-    // Canvas buffer sizing with up to 2.5x DPR for Retina / 2K / 4K fidelity
     const resizeCanvas = () => {
-      if (canvasRef.current) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        canvasRef.current.width = Math.round(window.innerWidth * dpr);
-        canvasRef.current.height = Math.round(window.innerHeight * dpr);
-
-        const currentIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(frameIndexMotion.get())));
-        const bestImg = getBestFrame(currentIdx);
-        if (bestImg) {
-          drawFrame(bestImg);
-        }
-      }
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      const first = getBestFrame(0);
+      if (first) drawFrame(first);
     };
     resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-    const loadSingleImage = (index) => {
-      const img = new Image();
-      if (index === 0) {
-        img.fetchPriority = "high";
+    const loadFrame = (idx) =>
+      new Promise((resolve) => {
+        if (!active) return resolve();
+        const img = new window.Image();
+        img.src = `/hero-frames-desktop/frame_${String(idx).padStart(3, "0")}.webp`;
+        img.onload = async () => {
+          if (typeof img.decode === "function") {
+            try {
+              await img.decode();
+            } catch {
+              // Ignore decode error on aborted frames
+            }
+          }
+          if (active && idx === 0) drawFrame(img);
+          resolve();
+        };
+        img.onerror = () => resolve();
+        images[idx] = img;
+      });
+
+    (async () => {
+      // Phase 1: frame 0 + every 5th keyframe immediately
+      await loadFrame(0);
+      const keyframes = [];
+      for (let i = 5; i < DESKTOP_FRAMES; i += 5) keyframes.push(i);
+      await Promise.all(keyframes.map(loadFrame));
+
+      // Phase 2: remaining frames in small batches so main thread stays 60fps
+      const remaining = [];
+      for (let i = 1; i < DESKTOP_FRAMES; i++) {
+        if (i % 5 !== 0) remaining.push(i);
       }
-      const numStr = String(index).padStart(4, "0");
-      img.src = `${folder}/frame_${numStr}.webp?v=4k_fullframe`;
-
-      img.onload = () => {
-        if (!active) return;
-        images[index] = img;
-
-        if (index === 0 && canvasRef.current) {
-          drawFrame(img);
-        }
-      };
-
-      images[index] = img;
-    };
-
-    // Phase 1: Load every 4th keyframe first (fast scrub coverage in <400ms)
-    for (let i = 0; i < TOTAL_FRAMES; i += 4) {
-      loadSingleImage(i);
-    }
-
-    // Phase 2: Immediately fill in all intermediate frames
-    const phase2Timer = setTimeout(() => {
-      if (!active) return;
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        if (i % 4 !== 0) {
-          loadSingleImage(i);
-        }
+      for (let i = 0; i < remaining.length; i += 8) {
+        if (!active) break;
+        await Promise.all(remaining.slice(i, i + 8).map(loadFrame));
       }
-    }, 50);
-
-    const handleResize = () => {
-      resizeCanvas();
-    };
-
-    window.addEventListener("resize", handleResize);
+    })();
 
     return () => {
       active = false;
-      clearTimeout(phase2Timer);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", resizeCanvas);
     };
-  }, [isMobileDevice, drawFrame, getBestFrame, frameIndexMotion]);
+  }, [isMobile, drawFrame, getBestFrame]);
 
-  // Synchronized RAF render loop directly driven by Lenis and scroll updates
+  // Unified smooth scroll animation loop (Desktop canvas + Mobile video)
   useEffect(() => {
-    let rafId = null;
-    let lastRenderedIdx = -1;
+    const wrapper = wrapperRef.current;
+    const overlay = overlayRef.current;
+    const content = contentRef.current;
+    const skipBtn = skipBtnRef.current;
+    if (!wrapper) return;
 
-    const renderCurrentFrame = () => {
-      const frameIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(frameIndexMotion.get())));
-      if (frameIdx !== lastRenderedIdx) {
-        const img = getBestFrame(frameIdx);
-        if (img) {
-          drawFrame(img);
-          lastRenderedIdx = frameIdx;
+    let rafId = null;
+    let targetProgress = 0;
+    let smoothedProgress = 0;
+    let lastDrawnFrame = -1;
+
+    const updateTargetFromScroll = () => {
+      const rect = wrapper.getBoundingClientRect();
+      const scrollable = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+      targetProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      smoothedProgress += (targetProgress - smoothedProgress) * 0.12;
+
+      // 0 -> 0.78: scrub animation at a calm, readable pace
+      const animProgress = Math.min(1, smoothedProgress / 0.78);
+
+      if (!isMobile) {
+        const frameIdx = Math.min(
+          DESKTOP_FRAMES - 1,
+          Math.max(0, Math.round(animProgress * (DESKTOP_FRAMES - 1)))
+        );
+        if (frameIdx !== lastDrawnFrame) {
+          const img = getBestFrame(frameIdx);
+          if (img) {
+            drawFrame(img);
+            lastDrawnFrame = frameIdx;
+          }
+        }
+      } else {
+        const video = videoRef.current;
+        if (
+          video &&
+          video.readyState >= 2 &&
+          video.duration &&
+          Number.isFinite(video.duration) &&
+          !video.seeking
+        ) {
+          const targetTime = animProgress * video.duration;
+          if (Math.abs(video.currentTime - targetTime) > 0.04) {
+            video.currentTime = targetTime;
+          }
         }
       }
-      rafId = null;
-    };
 
-    const scheduleRender = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(renderCurrentFrame);
+      // 0.76 -> 0.94: gradually reveal overlay & hero section
+      const heroProgress = Math.min(1, Math.max(0, (smoothedProgress - 0.76) / 0.18));
+      if (overlay) {
+        overlay.style.opacity = String(heroProgress * 0.88);
       }
+      if (content) {
+        content.style.opacity = String(heroProgress);
+        content.style.transform = `translate3d(0, ${(1 - heroProgress) * 28}px, 0)`;
+        content.style.pointerEvents = heroProgress > 0.25 ? "auto" : "none";
+      }
+      if (skipBtn) {
+        const showSkip = heroProgress < 0.85;
+        skipBtn.style.opacity = showSkip ? "1" : "0";
+        skipBtn.style.pointerEvents = showSkip ? "auto" : "none";
+      }
+
+      rafId = requestAnimationFrame(tick);
     };
 
-    const unsubscribe = frameIndexMotion.on("change", scheduleRender);
+    const onScroll = () => updateTargetFromScroll();
+    updateTargetFromScroll();
 
-    // Sync directly with Lenis scroll ticks for zero-latency frame scrubbing
+    window.addEventListener("scroll", onScroll, { passive: true });
     if (typeof window !== "undefined" && window.lenis) {
-      window.lenis.on("scroll", scheduleRender);
+      window.lenis.on("scroll", onScroll);
     }
 
-    return () => {
-      unsubscribe();
-      if (typeof window !== "undefined" && window.lenis) {
-        window.lenis.off("scroll", scheduleRender);
-      }
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-      }
+    const video = videoRef.current;
+    const onLoadedData = () => {
+      setVideoReady(true);
+      updateTargetFromScroll();
     };
-  }, [frameIndexMotion, getBestFrame, drawFrame]);
+    if (video) {
+      video.addEventListener("loadeddata", onLoadedData);
+    }
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (typeof window !== "undefined" && window.lenis) {
+        window.lenis.off("scroll", onScroll);
+      }
+      if (video) {
+        video.removeEventListener("loadeddata", onLoadedData);
+      }
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isMobile, drawFrame, getBestFrame]);
+
+  const handleSkipToHero = () => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    const wrapperTop = wrapper.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+    const targetY = wrapperTop + scrollable * 0.96;
+
+    if (typeof window !== "undefined" && window.lenis) {
+      window.lenis.scrollTo(targetY, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  };
 
   return (
-    <div className={styles.wrapper} ref={containerRef}>
+    <section ref={wrapperRef} className={styles.wrapper}>
       <div className={styles.stickyContainer}>
-        {/* Canvas background for hardware-accelerated frame scrubbing */}
-        <canvas ref={canvasRef} className={styles.canvas} />
+        {/* Instant poster fallback */}
+        <Image
+          src="/hero-frames-desktop/frame_000.webp"
+          alt="Kingsmen Security Officers on Duty in Bangalore"
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroImage}
+        />
 
-        {/* Ambient aesthetic gradients for cinematic feel - only darkens after video finishes */}
-        <motion.div className={styles.overlay} style={{ opacity: overlayOpacity }} />
+        {/* Desktop: 90 enhanced WebP frames on hardware canvas (zero lag) */}
+        {!isMobile && <canvas ref={canvasRef} className={styles.canvas} />}
 
-        {/* Main Brand Content: Direct, bold, without glassy card container */}
-        <motion.div
+        {/* Mobile: smooth scroll-synced MP4 */}
+        {isMobile && (
+          <video
+            ref={videoRef}
+            src="/248824_gwr_video_mvp.mp4"
+            poster="/hero-frames/frame_0000.webp"
+            muted
+            playsInline
+            preload="auto"
+            className={`${styles.scrollVideo} ${videoReady ? styles.scrollVideoVisible : ""}`}
+          />
+        )}
+
+        <div ref={overlayRef} className={styles.overlay} style={{ opacity: 0 }} />
+
+        <div
+          ref={contentRef}
           className={styles.contentLayer}
-          style={{ opacity: contentOpacity, y: contentY, pointerEvents: "auto" }}
+          style={{ opacity: 0, transform: "translate3d(0, 28px, 0)", pointerEvents: "none" }}
         >
           <div className="container">
             <div className={styles.heroContent}>
@@ -238,8 +303,19 @@ export default function HeroVideoScroll() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Skip button to jump straight to the hero section */}
+        <button
+          ref={skipBtnRef}
+          type="button"
+          onClick={handleSkipToHero}
+          className={styles.skipBtn}
+          aria-label="Skip intro animation to hero section"
+        >
+          SKIP INTRO →
+        </button>
       </div>
-    </div>
+    </section>
   );
 }

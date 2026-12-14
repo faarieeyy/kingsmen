@@ -1,5 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Footer.module.css";
+import { siteConfig } from "@/lib/siteConfig";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+
+const footerGallery = [
+  { src: "/authentic-photos/comprehensive-solutions-bg.webp", alt: "Kingsmen corporate deployment" },
+  { src: "/authentic-photos/guard-formation-portrait.webp", alt: "Kingsmen guard formation" },
+  { src: "/authentic-photos/fire-safety-extinguisher-drill.webp", alt: "Fire safety training drill" },
+  { src: "/authentic-photos/supervisor-field-inspection.webp", alt: "Field supervisor inspection" },
+  { src: "/authentic-photos/classroom-security-training.webp", alt: "Classroom SOP training" },
+  { src: "/group-photos-web/team-group-01.webp", alt: "Kingsmen operations team" },
+];
 
 export default function Footer() {
   return (
@@ -12,13 +26,15 @@ export default function Footer() {
               KINGSMEN <span className={styles.goldLogo}>SECURITY</span>
             </div>
             <p className={styles.brandDesc}>
-              KINGSMEN (IND) SERVICES PRIVATE LIMITED
+              {siteConfig.name.toUpperCase()}
               <br />
-              Professional Security & Integrated Facility Management Services in Bangalore.
+              {siteConfig.address.full}
             </p>
             <div className={styles.complianceBadge}>
               <span className={styles.complianceDot} />
-              <span>PSARA Certified & ISO Compliant</span>
+              <span>
+                {siteConfig.psaraLicence} • {siteConfig.isoCertificate}
+              </span>
             </div>
           </div>
 
@@ -36,7 +52,10 @@ export default function Footer() {
                 <Link href="/about-us" className={styles.linkItem}>About Kingsmen</Link>
               </li>
               <li>
-                <Link href="/team" className={styles.linkItem}>Leadership & Team</Link>
+                <Link href="/team" className={styles.linkItem}>Leadership &amp; Team</Link>
+              </li>
+              <li>
+                <Link href="/gallery" className={styles.linkItem}>Gallery</Link>
               </li>
               <li>
                 <Link href="/contact" className={styles.linkItem}>Contact Us</Link>
@@ -44,63 +63,82 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal & Audit */}
+          {/* Gallery */}
           <div>
-            <h3 className={styles.columnTitle}>Information</h3>
-            <ul className={styles.linkList}>
-              <li>
-                <Link href="/security-audit-bangalore" className={styles.linkItem}>Request Site Audit</Link>
-              </li>
-              <li>
-                <Link href="/case-studies" className={styles.linkItem}>Case Studies</Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className={styles.linkItem}>Privacy Policy</Link>
-              </li>
-              <li>
-                <Link href="/terms" className={styles.linkItem}>Terms of Service</Link>
-              </li>
-              <li>
-                <Link href="/sitemap.xml" className={styles.linkItem}>XML Sitemap</Link>
-              </li>
-            </ul>
+            <h3 className={styles.columnTitle}>Gallery</h3>
+            <div className={styles.galleryGrid}>
+              {footerGallery.map((item, idx) => (
+                <Link key={idx} href="/gallery" className={styles.galleryThumb}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="90px"
+                    className={styles.galleryThumbImg}
+                  />
+                </Link>
+              ))}
+            </div>
+            <Link href="/gallery" className={styles.linkItem}>
+              View All Photos →
+            </Link>
           </div>
 
-          {/* Direct Leadership Contacts */}
+          {/* Central Desk & Direct Contacts */}
           <div>
-            <h3 className={styles.columnTitle}>Direct Contacts</h3>
+            <h3 className={styles.columnTitle}>Central Desk &amp; Contacts</h3>
             <div className={styles.contactList}>
               <div className={styles.contactItem}>
+                <span className={styles.contactRole}>24/7 Operations &amp; Enquiries</span>
+                <a
+                  href={`tel:${siteConfig.centralPhoneTel}`}
+                  className={styles.contactLink}
+                  onClick={() => trackPhoneClick("footer-central")}
+                >
+                  {siteConfig.centralPhone}
+                </a>
+              </div>
+              <div className={styles.contactItem}>
+                <span className={styles.contactRole}>Business Email</span>
+                <a href={`mailto:${siteConfig.email}`} className={styles.contactLink}>
+                  {siteConfig.email}
+                </a>
+              </div>
+              <div className={styles.contactItem}>
                 <span className={styles.contactRole}>Suresh P • CEO (Ex-Air Force)</span>
-                <a href="tel:+918088264187" className={styles.contactLink}>+91 80882 64187</a>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactRole}>Tushar Sunny • Managing Director</span>
-                <a href="tel:+919916107029" className={styles.contactLink}>+91 99161 07029</a>
-              </div>
-              <div className={styles.contactItem}>
-                <span className={styles.contactRole}>Operations & HR Desk</span>
-                <a href="tel:+919731264348" className={styles.contactLink}>+91 97312 64348</a>
+                <a
+                  href="tel:+918088264187"
+                  className={styles.contactLink}
+                  onClick={() => trackPhoneClick("footer-ceo")}
+                >
+                  +91 80882 64187
+                </a>
               </div>
               <a
-                href="https://wa.me/919916107029"
+                href={`https://wa.me/${siteConfig.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.whatsappBtn}
+                onClick={() => trackWhatsAppClick("footer")}
               >
-                <span>💬 Chat on WhatsApp</span>
+                <span>Chat on WhatsApp Business</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Compact Standard Bottom Bar */}
         <div className={styles.bottomBar}>
           <div>
-            © {new Date().getFullYear()} Kingsmen (IND) Services Private Limited. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </div>
-          <div>
-            Bangalore, Karnataka • 24/7 Command Center
+          <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+            <Link href="/privacy-policy" style={{ color: "inherit", textDecoration: "none" }}>
+              Privacy Policy
+            </Link>
+            <Link href="/terms" style={{ color: "inherit", textDecoration: "none" }}>
+              Terms
+            </Link>
+            <span>Marathahalli, Bengaluru</span>
           </div>
         </div>
       </div>

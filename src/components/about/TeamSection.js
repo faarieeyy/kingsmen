@@ -1,12 +1,13 @@
 import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
+import Link from "next/link";
 import styles from "./TeamSection.module.css";
 
 const teamMembers = [
-  { name: "Sunny P.V (Ex- Army)", role: "Founder", img: "/images/sunny-pv.webp" },
-  { name: "Tushar Sunny", role: "Managing Director", img: "/images/tushar-sunny.webp" },
-  { name: "Tony Sunny", role: "Director", img: "/images/tony-sunny.webp" },
-  { name: "Suresh P (Ex- Airforce)", role: "Chief Executive Officer", img: "/images/suresh-p.webp" },
+  { name: "Sunny P.V (Ex-Army)", role: "Founder", img: "/images/sunny-pv.webp", isLeadership: true },
+  { name: "Tushar Sunny", role: "Managing Director", img: "/images/tushar-sunny.webp", isLeadership: true },
+  { name: "Tony Sunny", role: "Director", img: "/images/tony-sunny.webp", isLeadership: true },
+  { name: "Suresh P (Ex-Air Force)", role: "Chief Executive Officer", img: "/images/suresh-p.webp", isLeadership: true },
+  { name: "Mr. Sudheendra Rao", role: "Vice President (Chief Investigation Officer)", img: "/images/sudheendra-rao.webp", isLeadership: true },
   { name: "Cleny Shynu", role: "Admin Head", img: "/images/cleny-shynu.webp" },
   { name: "Anto Uday Kumar", role: "General Manager", img: "/images/anto-uday-kumar.webp" },
   { name: "Issac (Ex-Army)", role: "Management Advisory", img: "/images/issac.webp" },
@@ -17,31 +18,43 @@ const teamMembers = [
   { name: "Senthil", role: "Field Officer", img: "/images/senthil.webp" },
 ];
 
-export default function TeamSection({ showHeader = true }) {
+export default function TeamSection({ showHeader = true, leadershipOnly = false }) {
+  const membersToShow = leadershipOnly
+    ? teamMembers.filter((m) => m.isLeadership)
+    : teamMembers;
+
   return (
     <section className={`section ${styles.teamSection}`}>
       <div className="container">
         {showHeader && (
           <div className={styles.header}>
-            <FadeIn y={20}>
-              <span className={styles.subtitle}>LEADERSHIP & FIELD COMMAND</span>
-              <h2 className={styles.title} style={{ marginTop: "6px" }}>
-                OUR <span>TEAM.</span>
-              </h2>
-            </FadeIn>
+            <span className={styles.subtitle}>
+              {leadershipOnly ? "FOUNDERS & EXECUTIVE LEADERSHIP" : "LEADERSHIP & FIELD COMMAND"}
+            </span>
+            <h2 className={styles.title} style={{ marginTop: "6px" }}>
+              {leadershipOnly ? (
+                <>
+                  OUR <span>LEADERSHIP.</span>
+                </>
+              ) : (
+                <>
+                  OUR <span>TEAM.</span>
+                </>
+              )}
+            </h2>
           </div>
         )}
 
         <div className={styles.grid}>
-          {teamMembers.map((member, idx) => (
-            <FadeIn key={idx} delay={0.06 * (idx % 3)} y={25} className={styles.cardWrapper}>
+          {membersToShow.map((member, idx) => (
+            <div key={idx} className={styles.cardWrapper}>
               <div className={styles.card}>
                 <div className={styles.imageContainer}>
-                  <Image 
-                    src={member.img} 
-                    alt={member.name} 
-                    fill 
-                    style={{ objectFit: "cover", objectPosition: "center top" }} 
+                  <Image
+                    src={member.img}
+                    alt={`${member.name} — ${member.role}`}
+                    fill
+                    style={{ objectFit: "cover", objectPosition: "center top" }}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                 </div>
@@ -50,10 +63,17 @@ export default function TeamSection({ showHeader = true }) {
                   <p className={styles.role}>{member.role}</p>
                 </div>
               </div>
-            </FadeIn>
+            </div>
           ))}
         </div>
 
+        {leadershipOnly && (
+          <div style={{ textAlign: "center", marginTop: "36px" }}>
+            <Link href="/team" className="primary-btn">
+              MEET THE FULL TEAM →
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

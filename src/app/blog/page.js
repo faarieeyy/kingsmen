@@ -48,7 +48,11 @@ export default function Page() {
             <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Security Audit Checklists</li>\n                <li>• Vendor Selection Guides</li>\n                <li>• Facility Management Best Practices</li>\n                <li>• Fire Safety Compliance Updates</li>\n                <li>• Operational SOP Templates</li>
+                <li>• Security Audit Checklists</li>
+                <li>• Vendor Selection Guides</li>
+                <li>• Facility Management Best Practices</li>
+                <li>• Fire Safety Compliance Updates</li>
+                <li>• Operational SOP Templates</li>
               </ul>
             </FadeIn>
             

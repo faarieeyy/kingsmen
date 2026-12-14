@@ -5,8 +5,11 @@ import TeamSection from "@/components/about/TeamSection";
 import TeamHeroScroll from "@/components/about/TeamHeroScroll";
 
 export const metadata = {
-  title: "Our Team | Kingsmen Security",
-  description: "Meet the experienced professionals behind Kingsmen Security.",
+  title: "Our Team",
+  description: "Meet the leadership and field operations team behind Kingsmen Security in Bangalore.",
+  alternates: {
+    canonical: "/team",
+  },
 };
 
 export default function TeamPage() {

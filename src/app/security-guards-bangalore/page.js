@@ -48,7 +48,11 @@ export default function Page() {
             <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Stringent Physical & Background Vetting</li>\n                <li>• Extensive Guarding & Patrolling Training</li>\n                <li>• Armed and Unarmed Personnel</li>\n                <li>• 24/7 Control Room Support</li>\n                <li>• Rapid Response Mobile Squads</li>
+                <li>• Stringent Physical &amp; Background Vetting</li>
+                <li>• Extensive Guarding &amp; Patrolling Training</li>
+                <li>• Armed and Unarmed Personnel</li>
+                <li>• 24/7 Control Room Support</li>
+                <li>• Rapid Response Mobile Squads</li>
               </ul>
             </FadeIn>
             

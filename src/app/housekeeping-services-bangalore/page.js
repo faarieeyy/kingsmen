@@ -48,7 +48,11 @@ export default function Page() {
             <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
               <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Daily Office & Commercial Cleaning</li>\n                <li>• Deep Cleaning & Sanitization</li>\n                <li>• Restroom Hygiene Management</li>\n                <li>• Floor Care & Maintenance</li>\n                <li>• Eco-Friendly Cleaning Products</li>
+                <li>• Daily Office &amp; Commercial Cleaning</li>
+                <li>• Deep Cleaning &amp; Sanitization</li>
+                <li>• Restroom Hygiene Management</li>
+                <li>• Floor Care &amp; Maintenance</li>
+                <li>• Eco-Friendly Cleaning Products</li>
               </ul>
             </FadeIn>
             

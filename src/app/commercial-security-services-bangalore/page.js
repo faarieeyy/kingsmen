@@ -1,75 +1,76 @@
-import Link from "next/link";
-import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
-import styles from "../page.module.css";
+import LandingPageTemplate from "@/components/templates/LandingPageTemplate";
 
 export const metadata = {
   title: "Commercial Security Services in Bangalore",
-  description: "Commercial building and retail security services in Bangalore. Protecting assets and ensuring safety for customers and staff.",
+  description:
+    "Uniformed commercial security guards for malls, retail showrooms, business centers, and high-street properties across Bangalore.",
+  alternates: {
+    canonical: "/commercial-security-services-bangalore",
+  },
 };
 
-export default function Page() {
+export default function CommercialSecurityPage() {
   return (
-    <>
-      <section className={styles.hero} style={{ minHeight: '60vh' }}>
-        <div className={styles.heroBackground}>
-          <Image src="/authentic-photos/techpark-security-patrol.webp" alt="Commercial Security Services in Bangalore" fill style={{ objectFit: "cover" }} priority />
-        </div>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <FadeIn delay={0.2}>
-              <span className={styles.eyebrow}>COMMERCIAL SECURITY</span>
-            </FadeIn>
-            <h1 className={styles.headline}>
-              <FadeIn delay={0.3}><span>Commercial Security Services</span></FadeIn>
-              <FadeIn delay={0.4}><span>in Bangalore</span></FadeIn>
-            </h1>
-            <FadeIn delay={0.5}>
-              <p className={styles.supportCopy}>
-                Commercial building and retail security services in Bangalore. Protecting assets and ensuring safety for customers and staff.
-              </p>
-              <Link href="/security-audit-bangalore" className="primary-btn">
-                REQUEST FREE SITE ASSESSMENT
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <FadeIn y={30}>
-            <h2 className={styles.introStatement} style={{ marginBottom: '60px' }}>
-              OPERATIONAL EXCELLENCE & EXPERTISE
-            </h2>
-          </FadeIn>
-
-          <div className={styles.bentoGrid}>
-            <FadeIn delay={0.2} y={30} className={styles.bentoCard}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '20px', color: 'var(--accent)' }}>Key Features</h3>
-              <ul style={{ listStyle: 'none', fontSize: '1.1rem', display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                <li>• Retail Loss Prevention & Anti-Theft</li>\n                <li>• Mall & Commercial Complex Patrolling</li>\n                <li>• Multi-Tenant Access Management</li>\n                <li>• Customer-Friendly Crowd Control</li>\n                <li>• After-Hours Property Surveillance</li>
-              </ul>
-            </FadeIn>
-            
-            <FadeIn delay={0.4} y={30} className={styles.bentoCard}>
-              <p style={{ marginBottom: '15px' }}>
-                Retail spaces and commercial buildings require security that deters theft while welcoming genuine customers. We deploy highly trained personnel to monitor storefronts, shopping malls, and commercial complexes.
-              </p>
-              <p>
-                Our teams excel at loss prevention, crowd control during peak hours, and managing multi-tenant commercial spaces to ensure the safety of all patrons and property.
-              </p>
-              <h3 style={{ marginTop: '30px', color: 'var(--accent)', marginBottom: '15px', fontSize: '1.2rem' }}>Our Deployment Process:</h3>
-              <ol style={{ paddingLeft: '20px', fontSize: '1rem', color: 'rgba(255,255,255,0.8)' }}>
-                <li>Comprehensive Site Assessment</li>
-                <li>Customized Deployment Plan</li>
-                <li>Rigorous Verification & Induction</li>
-                <li>Deployment & 24/7 Supervision</li>
-              </ol>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-    </>
+    <LandingPageTemplate
+      eyebrow="COMMERCIAL & RETAIL SECURITY"
+      headline="Commercial Security Services in Bangalore"
+      supportCopy="Smartly uniformed, customer-friendly security guards for commercial complexes, retail showrooms, banks, and business centers across Bangalore."
+      heroImage="/authentic-photos/guard-formation-portrait.webp"
+      heroAlt="Commercial Security Guards in Bangalore"
+      urlPath="/commercial-security-services-bangalore"
+      breadcrumbName="Commercial Security Services"
+      serviceName="Commercial Security Services in Bangalore"
+      serviceDescription="Professional commercial security guarding, loss prevention, parking control, and customer-facing lobby security for commercial properties in Bangalore."
+      defaultSiteType="Commercial / Retail Space"
+      keyFeatures={[
+        "Smartly Uniformed Front-Desk & Lobby Security Officers",
+        "Retail Loss Prevention & Bag/Inventory Screening",
+        "Customer Parking & Valet Traffic Coordination",
+        "After-Hours Lockup, Shutter & Alarm Verification",
+        "Fire Safety & Crowd Management During Peak Hours",
+        "24/7 Command Center Escalation & Field Audits",
+      ]}
+      overviewParagraphs={[
+        "Commercial buildings, retail showrooms, and mixed-use business centers in Bangalore face high visitor turnover alongside valuable merchandise and cash-handling zones. Your security staff are also the first point of contact for customers and tenants, making presentation and discipline equally critical.",
+        "Kingsmen deploys well-groomed, PSARA-compliant commercial security personnel trained in access control, conflict de-escalation, and shrinkage prevention. From high-street showrooms in Indiranagar and Koramangala to commercial complexes along Outer Ring Road and Whitefield, our teams keep your premises safe without disrupting the customer experience.",
+        "We coordinate closely with building facility managers on opening/closing checklists, vendor loading-bay logs, and emergency evacuation drills.",
+      ]}
+      deploymentSteps={[
+        {
+          title: "Commercial Vulnerability Assessment",
+          detail: "We audit customer entry points, billing counters, stockrooms, and parking bays to identify shrinkage and safety risks.",
+        },
+        {
+          title: "Custom Post & Shift Scheduling",
+          detail: "Shifts are aligned with retail operating hours, weekend footfall peaks, and overnight asset-protection needs.",
+        },
+        {
+          title: "Grooming & Soft-Skills Induction",
+          detail: "Guards are briefed on brand etiquette, polite screening procedures, and emergency escalation protocols.",
+        },
+        {
+          title: "Ongoing Supervision & Reporting",
+          detail: "Daily incident logs, surprise field checks, and monthly review meetings keep service standards consistent.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "Can Kingsmen provide guards for both daytime retail hours and overnight lockup?",
+          a: "Yes. We provide single-shift retail-hour coverage as well as 24/7 rotational guarding for standalone commercial buildings and multi-tenant complexes.",
+        },
+        {
+          q: "How do your guards handle shoplifting or disruptive visitors?",
+          a: "Our personnel are trained in non-confrontational observation, polite bag/receipt checks, CCTV coordination, and lawful escalation to store management and local police when needed.",
+        },
+        {
+          q: "Do you cover commercial hubs across Bangalore?",
+          a: "Yes, including Indiranagar, Koramangala, MG Road, Marathahalli, Whitefield, Electronic City, HSR Layout, and Hebbal.",
+        },
+        {
+          q: "Can we combine security guards with housekeeping for our commercial building?",
+          a: "Yes. Kingsmen offers integrated facility management and housekeeping alongside manned guarding under a single SLA.",
+        },
+      ]}
+    />
   );
 }
