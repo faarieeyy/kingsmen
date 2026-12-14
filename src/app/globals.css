@@ -77,11 +77,17 @@ a {
 
 @media (max-width: 768px) {
   .section {
-    padding: 70px 0;
+    padding: 56px 0;
   }
   
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 

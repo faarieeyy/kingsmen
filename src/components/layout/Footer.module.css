@@ -7,6 +7,12 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
+@media (max-width: 640px) {
+  .footer {
+    padding: 56px 0 28px 0;
+  }
+}
+
 .footerGrid {
   display: grid;
   grid-template-columns: 1fr;

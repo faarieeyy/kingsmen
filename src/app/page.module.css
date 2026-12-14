@@ -526,8 +526,93 @@
 @media (max-width: 640px) {
   .serviceCard {
     padding: 24px 20px;
-    min-height: 380px;
+    min-height: 360px;
     border-radius: 18px;
+  }
+}
+
+/* Operational Excellence / Training Pillars (Mobile-first responsive) */
+.trainingList {
+  display: flex;
+  flex-direction: column;
+}
+
+.trainingItem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 44px;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.trainingItem:last-child {
+  border-bottom: none;
+}
+
+.trainingItemReverse .trainingText {
+  order: 2;
+}
+
+.trainingItemReverse .trainingMedia {
+  order: 1;
+}
+
+.trainingEyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.trainingTitle {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.trainingSubtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+}
+
+.trainingDesc {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.trainingMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .trainingItem {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .trainingItemReverse .trainingText,
+  .trainingItemReverse .trainingMedia {
+    order: initial;
+  }
+
+  .trainingMedia {
+    order: -1 !important;
   }
 }
 
