@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import styles from "./Navbar.module.css";
 
 const navItems = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about-us" },
@@ -52,27 +53,12 @@ export default function Navbar() {
 
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${
-        showNavbar ? styles.visible : styles.hidden
-      }`}
+      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${showNavbar ? styles.visible : styles.hidden
+        }`}
     >
       <div className={styles.pill}>
         <div className={styles.leftGroup}>
           <Link href="/" className={styles.brand}>
-            <span className={styles.brandMark} aria-hidden="true">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </span>
             <span>KINGSMEN</span>
           </Link>
 
@@ -80,7 +66,10 @@ export default function Navbar() {
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
             {navItems.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
@@ -113,9 +102,6 @@ export default function Navbar() {
 
       {mobileMenuOpen && (
         <nav className={styles.mobileMenu} aria-label="Mobile navigation">
-          <Link href="/" className={styles.mobileLink} onClick={() => setMobileMenuOpen(false)}>
-            Home
-          </Link>
           {navItems.map((item) => (
             <Link
               key={item.href}

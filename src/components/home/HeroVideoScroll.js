@@ -186,7 +186,7 @@ export default function HeroVideoScroll() {
       // 0.76 -> 0.94: gradually reveal overlay & hero section
       const heroProgress = Math.min(1, Math.max(0, (smoothedProgress - 0.76) / 0.18));
       if (overlay) {
-        overlay.style.opacity = String(heroProgress * 0.88);
+        overlay.style.opacity = String(heroProgress * 0.65);
       }
       if (content) {
         content.style.opacity = String(heroProgress);

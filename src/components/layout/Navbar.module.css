@@ -22,10 +22,11 @@
 
 .pill {
   pointer-events: auto;
-  max-width: 1040px;
+  width: fit-content;
+  max-width: 880px;
   margin: 0 auto;
-  height: 58px;
-  padding: 6px 8px 6px 20px;
+  height: 54px;
+  padding: 6px 8px 6px 18px;
   border-radius: 9999px;
   background: rgba(12, 22, 42, 0.48);
   backdrop-filter: blur(20px) saturate(160%);
@@ -37,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
@@ -49,7 +50,7 @@
 .leftGroup {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand {
@@ -86,15 +87,15 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .navLink {
   color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  padding: 7px 12px;
+  padding: 6px 10px;
   border-radius: 9999px;
   transition: color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
@@ -120,12 +121,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0 20px;
+  height: 40px;
+  padding: 0 18px;
   border-radius: 9999px;
   background: #ffffff;
   color: #071329;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -202,6 +203,7 @@
   }
 
   .pill {
+    width: 100%;
     height: 54px;
     padding: 6px 8px 6px 16px;
   }
